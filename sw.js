@@ -83,6 +83,7 @@ self.addEventListener('message',event=>{
 });
 self.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url);
+ if(url.href.startsWith(new URL('jiuzhaigou/',BASE).href)||url.origin===self.location.origin&&url.pathname===new URL('jiuzhaigou',BASE).pathname)return;
  if(request.method!=='GET'||!allowed(url.href)||url.pathname.endsWith('/sw.js'))return;
  if(request.mode!=='navigate'&&!/\.(?:js|css|png|svg|ico|webmanifest)$/.test(url.pathname))return;
  event.respondWith((async()=>{
